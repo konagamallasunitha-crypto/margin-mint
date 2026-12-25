@@ -766,3 +766,44 @@
   </script>
 </body>
 </html>
+document.addEventListener('DOMContentLoaded',
+ () => {
+    const tabs = [
+        { id: 'home', btn: 'nav-home' },
+        { id: 'ideas', btn: 'nav-ideas' },
+        { id: 'calc', btn: 'nav-calc' },
+        { id: 'stock', btn: 'nav-stock' },
+        { id: 'b2b', btn: 'nav-b2b' },
+        { id: 'profile', btn: 'nav-profile' }
+    ];
+
+    function switchTab(targetId) {
+        tabs.forEach(tab => {
+            const el = document.getElementById(`section-${tab.id}`);
+            if (el) el.style.display = 'none';
+        });
+
+        const activeEl = document.getElementById(`section-${targetId}`);
+        if (activeEl) activeEl.style.display = 'block';
+
+        if (targetId === 'calc' && typeof runCalc === 'function') {
+            runCalc();
+        }
+        if (typeof renderAll === 'function') {
+            renderAll();
+        }
+    }
+
+    tabs.forEach(tab => {
+        const btn = document.getElementById(tab.btn);
+        if (btn) {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchTab(tab.id);
+            });
+        }
+    });
+
+    switchTab('home');
+    if (typeof runCalc === 'function') runCalc();
+});
