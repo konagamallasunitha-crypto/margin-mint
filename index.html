@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -469,7 +468,7 @@
       ],
       businesses: [
         { name: "Krishna Millet Kitchen", area: "Labbipet, Vijayawada", revenue: "₹84,000/mo", status: "Profitable" },
-        { name: "One Town Eco Packaging", area: "One Town, Vijayawada", revenue: "₹64,500/mo", status: "Growing" }
+        { name: "One Town Eco Packaging", area: "Onearea: "One Town, Vijayawada", revenue: "₹64,500/mo", status: "Growing" }
       ],
       ideas: [
         { title: "Biodegradable Food Containers", cap: "₹45,000", margin: "28% est.", area: "Benz Circle" },
@@ -510,7 +509,8 @@
 
     let state = loadState();
 
-    function saveState() {try {
+    function saveState() {
+      try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         const badge = document.getElementById("save-badge");
         badge.textContent = "Saved";
@@ -553,7 +553,8 @@
       document.getElementById("festival-list").innerHTML = list.map(f => `
         <div class="card">
           <div class="row-between">
-            <h3>${f.name}</h3><span class="pill ${f.demand === 'Peak' || f.demand === 'Very High' ? 'danger' : 'warn'}">${f.demand} Demand</span>
+            <h3>${f.name}</h3>
+            <span class="pill ${f.demand === 'Peak' || f.demand === 'Very High' ? 'danger' : 'warn'}">${f.demand} Demand</span>
           </div>
           <div class="muted" style="margin-top:2px;">${f.type} • ${f.region}</div>
           <div class="muted" style="margin-top:6px;"><strong>Top items:</strong> ${f.items}</div>
@@ -591,16 +592,6 @@
           <button class="btn secondary small" onclick="state.exchange[${idx}].votes++; saveState(); renderAll();">▲ ${e.votes}</button>
         </div>
       `).join("");
-
-      document.getElementById("sales-log-list").innerHTML = state.salesLog.length
-        ? state.salesLog.map(s => `
-            <div class="sale-row">
-              <div>
-                <strong>${s.item}</strong>
-                <div class="muted">${s.date} • ${s.tag}</div>
-              </div>
-              <strong style="color:var(--accent);">+₹${s.amt.toLocaleString("en-IN")}</strong>
-            </div>`).join("");
 
       document.getElementById("sales-log-list").innerHTML = state.salesLog.length
         ? state.salesLog.map(s => `
