@@ -1,100 +1,472 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Margin Mint - B2B Hub</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#14452F" />
+  <title>Margin Mint — B2B Ledger & Trade Network</title>
   <style>
+    :root {
+      --bg: #F6F8F5;
+      --surface: #FFFFFF;
+      --primary: #14452F;
+      --accent: #1F8A5B;
+      --accent-soft: #E6F4EC;
+      --text: #14452F;
+      --muted: #526B5E;
+      --border: #DCE5DF;
+      --warn-bg: #FFF8E7;
+      --warn-border: #F2D08B;
+      --warn-text: #7A5200;
+      --danger: #B42318;
+      --danger-bg: #FEF3F2;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: #f8fafc; color: #1e293b; padding: 20px; display: flex; flex-direction: column; align-items: center; }
-    .container { width: 100%; max-width: 480px; }
-    .card { background: white; padding: 24px; border-radius: 16px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); margin-bottom: 20px; }
-    h1 { color: #059669; font-size: 1.5rem; margin-bottom: 16px; text-align: center; }
-    h2 { font-size: 1.1rem; color: #334155; margin-bottom: 12px; }
-    .input-group { margin-bottom: 16px; }
-    label { display: block; font-size: 0.85rem; font-weight: 500; color: #475569; margin-bottom: 6px; }
-    input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 10px; }
-    button { width: 100%; padding: 12px; background-color: #10b981; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
-    button:hover { background-color: #059669; }
-    .results { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0; display: none; }
-    .result-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
-    .result-item span.value { font-weight: 600; color: #0f172a; }
-    .market-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .market-card { padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
-    .market-card h3 { font-size: 1rem; color: #0f172a; margin-bottom: 4px; }
-    .market-card p { font-size: 0.85rem; color: #64748b; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top App Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(20, 69, 47, 0.14);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent); display: grid; place-items: center;
+      font-weight: 800; font-size: 16px; color: #fff;
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+    .brand span { font-size: 11px; opacity: 0.85; display: block; }
+
+    /* Sample Data Banner */
+    .sample-banner {
+      background: var(--accent-soft);
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    main { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .screen { display: none; animation: fadeIn 0.2s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(20, 69, 47, 0.04);
+    }
+    .card h2 { font-size: 16px; margin-bottom: 4px; color: var(--primary); }
+    .card h3 { font-size: 14px; margin-bottom: 4px; color: var(--primary); }
+    .muted { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+
+    /* Period Toggle */
+    .segment-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #E8EFEA;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi .val { font-size: 20px; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .kpi .sub { font-size: 11px; color: var(--accent); margin-top: 2px; font-weight: 600; }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin: 14px 2px 8px;
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--primary);
+      margin-right: 4px;
+      margin-top: 6px;
+    }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+    .pill.danger { background: var(--danger-bg); color: var(--danger); }
+
+    /* Disclaimer Box */
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* Forms & Buttons */
+    label.field { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: var(--primary); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 11px 14px; border-radius: 10px; border: none;
+      background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+      cursor: pointer; margin-top: 12px;
+    }
+    .btn.secondary { background: var(--accent-soft); color: var(--primary); border: 1px solid var(--border); }
+    .btn.small { width: auto; padding: 6px 12px; font-size: 12px; margin-top: 8px; }
+
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .sale-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+    }
+    .sale-row:last-child { border-bottom: none; }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10px; font-weight: 600; padding: 4px 2px; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1.1; }
+    .nav-btn.active { color: var(--accent); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Margin Calculator Section -->
-    <div class="card">
-      <h1>Margin Mint</h1>
-      <div class="input-group">
-        <label for="cost">Cost Price (₹)</label>
-        <input type="number" id="cost" placeholder="e.g. 1000">
-      </div>
-      <div class="input-group">
-        <label for="sell">Selling Price (₹)</label>
-        <input type="number" id="sell" placeholder="e.g. 1500">
-      </div>
-      <button onclick="calculate()">Calculate Margin</button>
-      <div class="results" id="results">
-        <div class="result-item">Profit: <span class="value" id="profit">₹0</span></div>
-        <div class="result-item">Margin: <span class="value" id="margin">0%</span></div>
-      </div>
-    </div>
 
-    <!-- Wholesale Market Search Section -->
-    <div class="card">
-      <h2>Search Wholesale Markets</h2>
-      <input type="text" id="marketSearch" placeholder="Search markets (e.g. KR Market, Textiles)..." onkeyup="filterMarkets()">
-      <div class="market-list" id="marketList">
-        <div class="market-card" data-tags="kr market grocery fmcg vegetables">
-          <h3>Kaleswara Rao (KR) Market</h3>
-          <p>Location: One Town | Focus: Grocery & FMCG</p>
-        </div>
-        <div class="market-card" data-tags="cloth textiles one town panja centre">
-          <h3>Krishnaveni Wholesale Cloth Market</h3>
-          <p>Location: Panja Centre | Focus: Textiles & Fabrics</p>
-        </div>
-        <div class="market-card" data-tags="vegetables produce">
-          <h3>Rajiv Gandhi Wholesale Vegetable Market</h3>
-          <p>Location: Near Railway Station | Focus: Fresh Produce</p>
-        </div>
-        <div class="market-card" data-tags="gollapudi general bulk">
-          <h3>Gollapudi Wholesale Market</h3>
-          <p>Location: Gollapudi | Focus: General Bulk</p>
-        </div>
+  <header>
+    <div class="brand">
+      <div class="logo">M</div>
+      <div>
+        <h1>Margin Mint</h1>
+        <span>B2B Ledger & Trade Network</span>
       </div>
     </div>
+  </header>
+
+  <div class="sample-banner">
+    <span><strong>Live Demo Mode:</strong> Data saved locally</span>
+    <span id="save-badge">Synced</span>
   </div>
 
-  <script>
-    function calculate() {
-      const cost = parseFloat(document.getElementById('cost').value);
-      const sell = parseFloat(document.getElementById('sell').value);
-      if (isNaN(cost) || isNaN(sell) || cost <= 0) return;
-      const profit = sell - cost;
-      const margin = (profit / sell) * 100;
-      document.getElementById('profit').innerText = '₹' + profit.toFixed(2);
-      document.getElementById('margin').innerText = margin.toFixed(1) + '%';
-      document.getElementById('results').style.display = 'block';
-    }
+  <main>
+    <!-- HOME SCREEN -->
+    <section id="home" class="screen active">
+      <div class="card">
+        <label class="field" style="margin-top:0;">Global Quick Search (Ideas, Suppliers, Stock)</label>
+        <input type="text" id="global-search" placeholder="Search anything in Margin Mint..." oninput="runGlobalSearch()" />
+        <div id="global-results" style="margin-top:8px;"></div>
+      </div>
 
-    function filterMarkets() {
-      const query = document.getElementById('marketSearch').value.toLowerCase();
-      const cards = document.getElementsByClassName('market-card');
-      for (let i = 0; i < cards.length; i++) {
-        const text = cards[i].innerText.toLowerCase();
-        const tags = cards[i].getAttribute('data-tags');
-        if (text.includes(query) || tags.includes(query)) {
-          cards[i].style.display = "";
-        } else {
-          cards[i].style.display = "none";
-        }
-      }
-    }
-  </script>
-</body>
-</html>
+      <div class="segment-group">
+        <button class="seg-btn" id="p-daily" onclick="setPeriod('daily')">Daily</button>
+        <button class="seg-btn active" id="p-monthly" onclick="setPeriod('monthly')">Monthly</button>
+        <button class="seg-btn" id="p-yearly" onclick="setPeriod('yearly')">Yearly</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label" id="lbl-sales">Monthly Sales</div>
+          <div class="val" id="kpi-sales">₹1,48,500</div>
+          <div class="sub" id="sub-sales">+12.4% vs prior</div>
+        </div>
+        <div class="kpi">
+          <div class="label" id="lbl-expenses">Monthly Expenses</div>
+          <div class="val" id="kpi-expenses">₹96,200</div>
+          <div class="sub">Raw & logistics</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Est. Net Profit</div>
+          <div class="val" id="kpi-profit">₹52,300</div>
+          <div class="sub" id="sub-margin">35.2% margin</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Expiry Alerts</div>
+          <div class="val" style="color: var(--danger);" id="kpi-alerts">2</div>
+          <div class="sub" style="color: var(--danger);">Rescue needed</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Features</h3>
+        <p class="muted">Run unit economic forecasts, exchange startup ideas, check expiry rescues, or find pan-India wholesale markets.</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button class="btn" onclick="switchTab('calc')">Profit Calculator</button>
+          <button class="btn secondary" onclick="switchTab('suppliers')">Find Markets</button>
+        </div>
+      </div>
+
+      <div class="section-title">Festival & Weather Seasonal Demand</div>
+      <div class="card">
+        <label class="field" style="margin-top:0;">Filter Demand</label>
+        <select id="festival-filter" onchange="renderFestivals()">
+          <option value="all">All Festivals & Seasons</option>
+          <optgroup label="Weather Seasons">
+            <option value="Summer">Summer Season (Mar – Jun)</option>
+            <option value="Monsoon">Monsoon Season (Jul – Sep)</option>
+            <option value="Winter">Winter Season (Nov – Feb)</option>
+          </optgroup>
+          <optgroup label="Major Festivals">
+            <option value="Sankranti">Sankranti (AP / Telangana)</option>
+            <option value="Maharashtra">Ganesh Chaturthi / Gudi Padwa (Maharashtra)</option>
+            <option value="Diwali">Diwali & Wedding Season</option>
+            <option value="Dussehra">Dussehra & Navratri</option>
+          </optgroup>
+        </select>
+      </div>
+      <div id="festival-list"></div>
+
+      <div class="section-title">Active Businesses</div>
+      <div id="home-businesses"></div>
+    </section>
+
+    <!-- IDEAS SCREEN -->
+    <section id="ideas" class="screen">
+      <div class="section-title">Startup Ideas (Discovery)</div>
+      <div id="ideas-list"></div>
+
+      <div class="section-title">Ideas Exchange (Suggestions Hub)</div>
+      <div id="exchange-list"></div>
+
+      <div class="card">
+        <h3>Post to Ideas Exchange</h3>
+        <label class="field">Idea / Suggestion Title</label>
+        <input id="new-idea-title" placeholder="e.g., Saree Boutique Sourcing" />
+        <label class="field">Target Area / City</label>
+        <input id="new-idea-area" placeholder="e.g., Vijayawada" />
+        <button class="btn" onclick="addCommunityIdea()">Post to Hub</button>
+      </div>
+    </section>
+
+    <!-- CALCULATOR SCREEN -->
+    <section id="calc" class="screen">
+      <div class="card">
+        <h2>Profit & Break-Even Calculator</h2>
+        <p class="muted">Exact live calculation for unit economics and monthly net margin.</p>
+
+        <label class="field">Selling Price per Unit (₹)</label>
+        <input type="number" id="c-price" value="180" min="0" step="any" oninput="runCalc()" />
+
+        <label class="field">Cost per Unit / COGS (₹)</label>
+        <input type="number" id="c-cost" value="110" min="0" step="any" oninput="runCalc()" />
+
+        <label class="field">Expected Monthly Units Sold</label>
+        <input type="number" id="c-units" value="400" min="0" step="1" oninput="runCalc()" />
+
+        <label class="field">Fixed Monthly Overhead (Rent, Staff, Power ₹)</label>
+        <input type="number" id="c-fixed" value="12000" min="0" step="any" oninput="runCalc()" />
+
+        <p id="calc-err" style="color:var(--danger); font-size:12px; margin-top:8px; display:none;"></p>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <div class="muted">Monthly Revenue</div>
+            <strong id="r-rev" style="font-size:18px;">₹72,000</strong>
+          </div>
+          <div style="text-align:right;">
+            <div class="muted">Net Profit</div>
+            <strong id="r-net" style="font-size:18px; color: var(--accent);">₹16,000</strong>
+          </div>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;" />
+        <div class="row-between">
+          <span class="muted">Gross Profit per Unit:</span>
+          <strong id="r-unit-margin">₹70</strong>
+        </div>
+        <div class="row-between" style="margin-top:4px;">
+          <span class="muted">Break-Even Volume:</span>
+          <strong id="r-be">172 units/month</strong>
+        </div>
+        <div class="row-between" style="margin-top:4px;">
+          <span class="muted">Net Profit Margin:</span>
+          <strong id="r-margin">22.2%</strong>
+        </div>
+
+        <div class="disclaimer">
+          ⚠️ <strong>Estimate (not guaranteed):</strong> Figures are planning projections based on user inputs and do not guarantee actual business returns.
+        </div>
+      </div>
+    </section>
+
+    <!-- STOCK & SALES SCREEN -->
+    <section id="stock" class="screen">
+      <div class="card">
+        <h3>Record New Sale</h3>
+        <label class="field">Item / Batch</label>
+        <input id="sale-item" placeholder="e.g., Jaipuri Saree Stock" />
+        <label class="field">Amount (₹)</label>
+        <input type="number" id="sale-amt" min="1" placeholder="540" />
+        <label class="field">Festival / Seasonal Demand Tag</label>
+        <select id="sale-tag">
+          <option value="Regular">Regular Sale</option>
+          <option value="Summer">Summer Demand</option>
+          <option value="Monsoon">Monsoon Demand</option>
+          <option value="Winter">Winter Demand</option>
+          <option value="Sankranti">Sankranti Demand</option>
+          <option value="Maharashtra">Maharashtra Festive</option>
+          <option value="Diwali">Diwali / Wedding</option>
+          <option value="Dussehra">Dussehra / Navratri</option>
+        </select>
+        <button class="btn" onclick="logSale()">Record Sale & Update All KPIs</button>
+      </div>
+
+      <div class="section-title">Recent Sales Log</div>
+      <div class="card" id="sales-log-list"></div>
+
+      <div class="section-title">Inventory Batches & Expiry Rescue</div>
+      <div id="stock-list"></div>
+    </section>
+
+    <!-- SUPPLIERS SCREEN (DYNAMIC SEARCH) -->
+    <section id="suppliers" class="screen">
+      <div class="section-title">Pan-India Wholesale Markets & B2B</div>
+
+      <div class="card">
+        <label class="field" style="margin-top:0;">Search by Product, City, State, or Market</label>
+        <input type="text" id="b2b-search" placeholder="e.g., Jaipuri saree, Maharashtra, Surat, Vijayawada..." oninput="renderSuppliers()" />
+        <div class="muted" style="margin-top:6px;" id="b2b-count"></div>
+      </div>
+
+      <div id="suppliers-list"></div>
+    </section>
+
+    <!-- PROFILE / FEEDBACK SCREEN -->
+    <section id="profile" class="screen">
+      <div class="card">
+        <h2>Entrepreneur Profile</h2>
+        <p class="muted">Active User • Margin Mint Trade Network</p>
+        <div style="margin-top:8px;">
+          <span class="pill">Expo Build</span>
+          <span class="pill">All Modules Active</span>
+        </div>
+        <button class="btn secondary small" onclick="resetDemoData()">Reset Demo Data</button>
+      </div>
+
+      <div class="card">
+        <h3>Customer Feedback & Suggestions</h3>
+        <label class="field">Category</label>
+        <select id="fb-cat">
+          <option>Feature Suggestion</option>
+          <option>Bug / Issue</option>
+          <option>Supplier Verification</option>
+        </select>
+        <label class="field">Your Message</label>
+        <textarea id="fb-msg" rows="3" placeholder="Tell us how we can improve Margin Mint..."></textarea>
+        <button class="btn" onclick="submitFeedback()">Submit Feedback</button>
+        <p id="fb-status" class="muted" style="margin-top:8px; color: var(--accent); font-weight:600;"></p>
+      </div>
+
+      <div class="disclaimer">
+        Privacy Note: Demo data stays locally in your browser via localStorage so your edits persist across refreshes.
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('home', this)"><span class="ico">🏠</span>Home</button>
+    <button class="nav-btn" onclick="switchTab('ideas', this)"><span class="ico">💡</span>Ideas</button>
+    <button class="nav-btn" onclick="switchTab('calc', this)"><span class="ico">🧮</span>Calc</button>
+    <button class="nav-btn" onclick="switchTab('stock', this)"><span class="ico">📦</span>Stock</button>
+    <button class="nav-btn" onclick="switchTab('suppliers', this)"><span class="ico">🚚</span>B2B</button>
+    <button class="nav-btn" onclick="switchTab('profile', this)"><span class="ico">👤</span>Profile</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "margin_mint_state_v4";
+
+    const defaultState = {
+      activePeriod: "monthly",
+      periods: {
+        daily: { label: "Daily", sales: 6450, expenses: 4100, sub: "+8.1% vs yesterday" },
+        monthly: { label: "Monthly", sales: 148500, expenses: 96200, sub: "+12.4% vs last mo" },
+        yearly: { label: "Yearly", sales: 1782000, expenses: 1154400, sub: "+19.6% YoY" }
+      },
+      salesLog: [
+        { item: "Jaipuri Block Print Sarees (6 pcs)", amt: 3600, tag: "Diwali", date: "Today" },
+        { item: "Cold-Pressed Sesame Oil (5L)", amt: 1850, tag: "Sankranti", date: "Today" },
+        { item: "Paithani Saree Wholesale Lot", amt: 8400, tag: "Maharashtra", date: "Yesterday" }
+      ],
+      festivals: [
+        { key: "Summer", type: "Season", name: "Summer Season (Mar – Jun)", region: "Pan-India (Peak in South & Central)", demand: "High", items: "Cotton Mulmul Sarees, Ragi/Buttermilk Drinks, Cooling Foods, Eco Cups", lift: "+38% est. demand" },
+        { key: "Monsoon", type: "Season", name: "Monsoon Season (Jul – Sep)", region: "Coastal & West India (Mumbai, AP, Kerala)", demand: "High", items: "Waterproof Packaging, Synthetic/Quick-Dry Fabrics, Tea/Spices, Umbrellas", lift: "+41% est. demand" },
+        { key: "Winter", type: "Season", name: "Winter Season (Nov – Feb)", region: "North, Central & Deccan India", demand: "Very High", items: "Woolen Shawls, Heavy Silk Sarees, Sesame/Jaggery Sweets, Warm Beverages", lift: "+48% est. demand" },
+        { key: "Sankranti", type: "Festival", name: "Sankranti", region: "Andhra Pradesh & Telangana", demand: "High", items: "Cotton/Silk Sarees, Millets, Jaggery, Gift Hampers, Eco Plates", lift: "+45% est. demand" },
+        { key: "Maharashtra", type: "Festival", name: "Ganesh Chaturthi & Gudi Padwa", region: "Maharashtra", demand: "Very High", items: "Paithani & Nauvari Sarees, Modak/Sweet Packaging, Festive Decor", lift: "+55% est. demand" },
+        { key: "Diwali", type: "Festival", name: "Diwali & Wedding Season", region: "Pan-India", demand: "Peak", items: "Jaipuri Sarees, Banarasi Silk, Corporate Gift Boxes, Diyas", lift: "+68% est. demand" },
+        { key: "Dussehra", type: "Festival", name: "Dussehra & Navratri", region: "Pan-India", demand: "High", items: "Bandhani & Chaniya Choli, Ethnic Kurtis, Footwear", lift: "+42% est. demand" },
+        { key: "Ugadi", type: "Festival", name: "Ugadi", region: "South & West India", demand: "Moderate-High", items: "Lightweight Cotton Sarees, Traditional Sweets, Food Containers", lift: "+28% est. demand" }
+      ],
+      businesses: [
+        { name: "Krishna Millet Kitchen", area: "Labbipet, Vijayawada", revenue: "₹84,000/mo", status: "Profitable" },
+        { name: "One Town Eco Packag
