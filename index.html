@@ -13,22 +13,21 @@
     h2 { font-size: 1.1rem; color: #334155; margin-bottom: 12px; }
     .input-group { margin-bottom: 16px; }
     label { display: block; font-size: 0.85rem; font-weight: 500; color: #475569; margin-bottom: 6px; }
-    input, select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 10px; }
+    input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 10px; }
     button { width: 100%; padding: 12px; background-color: #10b981; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
     button:hover { background-color: #059669; }
     .results { margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0; display: none; }
     .result-item { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
     .result-item span.value { font-weight: 600; color: #0f172a; }
-    
-    .market-card { background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 12px; }
-    .market-card h3 { font-size: 1.05rem; color: #0f172a; margin-bottom: 4px; }
-    .market-card p { font-size: 0.85rem; color: #64748b; margin-bottom: 6px; }
-    .tag { display: inline-block; background: #d1fae5; color: #065f46; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+    .market-list { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .market-card { padding: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .market-card h3 { font-size: 1rem; color: #0f172a; margin-bottom: 4px; }
+    .market-card p { font-size: 0.85rem; color: #64748b; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- Calculator Section -->
+    <!-- Margin Calculator Section -->
     <div class="card">
       <h1>Margin Mint</h1>
       <div class="input-group">
@@ -46,30 +45,26 @@
       </div>
     </div>
 
-    <!-- Wholesale Directory Section -->
+    <!-- Wholesale Market Search Section -->
     <div class="card">
-      <h2>Vijayawada Wholesale Markets</h2>
-      <input type="text" id="searchInput" placeholder="Search markets (e.g. clothes, food)..." onkeyup="filterMarkets()">
-      <div id="marketList">
-        <div class="market-card">
+      <h2>Search Wholesale Markets</h2>
+      <input type="text" id="marketSearch" placeholder="Search markets (e.g. KR Market, Textiles)..." onkeyup="filterMarkets()">
+      <div class="market-list" id="marketList">
+        <div class="market-card" data-tags="kr market grocery fmcg vegetables">
           <h3>Kaleswara Rao (KR) Market</h3>
-          <p>Location: One Town</p>
-          <span class="tag">Grocery & FMCG</span>
+          <p>Location: One Town | Focus: Grocery & FMCG</p>
         </div>
-        <div class="market-card">
+        <div class="market-card" data-tags="cloth textiles one town panja centre">
           <h3>Krishnaveni Wholesale Cloth Market</h3>
-          <p>Location: Panja Centre, One Town</p>
-          <span class="tag">Textiles</span>
+          <p>Location: Panja Centre | Focus: Textiles & Fabrics</p>
         </div>
-        <div class="market-card">
-          <h3>Rajiv Gandhi Wholesale Market</h3>
-          <p>Location: Near Railway Station</p>
-          <span class="tag">Vegetables & Produce</span>
+        <div class="market-card" data-tags="vegetables produce">
+          <h3>Rajiv Gandhi Wholesale Vegetable Market</h3>
+          <p>Location: Near Railway Station | Focus: Fresh Produce</p>
         </div>
-        <div class="market-card">
+        <div class="market-card" data-tags="gollapudi general bulk">
           <h3>Gollapudi Wholesale Market</h3>
-          <p>Location: Gollapudi</p>
-          <span class="tag">General Bulk</span>
+          <p>Location: Gollapudi | Focus: General Bulk</p>
         </div>
       </div>
     </div>
@@ -88,12 +83,12 @@
     }
 
     function filterMarkets() {
-      let input = document.getElementById('searchInput').value.toLowerCase();
-      let cards = document.getElementsByClassName('market-card');
+      const query = document.getElementById('marketSearch').value.toLowerCase();
+      const cards = document.getElementsByClassName('market-card');
       for (let i = 0; i < cards.length; i++) {
-        let title = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
-        let tag = cards[i].getElementsByClassName('tag')[0].innerText.toLowerCase();
-        if (title.includes(input) || tag.includes(input)) {
+        const text = cards[i].innerText.toLowerCase();
+        const tags = cards[i].getAttribute('data-tags');
+        if (text.includes(query) || tags.includes(query)) {
           cards[i].style.display = "";
         } else {
           cards[i].style.display = "none";
