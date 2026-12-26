@@ -469,7 +469,7 @@
       ],
       businesses: [
         { name: "Krishna Millet Kitchen", area: "Labbipet, Vijayawada", revenue: "₹84,000/mo", status: "Profitable" },
-        { name: "One Town Eco Packaging", area: "One Town, Vijayawada", revenue: "₹64,500/mo", status: "Growing" }
+        { name: "One Town Eco Packaging ", area: "OneTown, Vijayawada", revenue: "₹64,500/mo", status: "Growing" }
       ],
       ideas: [
         { title: "Biodegradable Food Containers", cap: "₹45,000", margin: "28% est.", area: "Benz Circle" },
@@ -481,21 +481,115 @@
         { title: "College Laundry Pickup", area: "Moghalrajpuram", votes: 9 }
       ],
       stock: [
-        { name: "Cold-Pressed Sesame Oil (Batch A4)", qty: "18 bottles", days: 5, status: "urgent" },
-        { name: "Ragi Malt Mix 500g (Batch B1)", qty: "32 packs", days: 9, status: "warn" },
-        { name: "Kraft Takeaway Boxes (Batch C9)", qty: "400 pcs", days: 90, status: "ok" }
+        { name: "Cold-Pressed Sesame Oil (Batch A4)", qty: "18 bottles", expiry: "Expired (3 days ago)", status: "urgent" },
+        { name: "Ragi Malt Mix 500g (Batch B1)", qty: "32 packs", expiry: "Expires in 5 days", status: "warn" },
+        { name: "Kraft Takeaway Boxes (Batch C9)", qty: "400 pcs", expiry: "Good (Nov 2027)", status: "ok" }
       ],
       suppliers: [
-        { name: "Johari Bazaar & Sanganer Hub", cat: "Jaipuri Hand Block & Bandhani Sarees", loc: "Jaipur, Rajasthan", phone: "Wholesale Market" },
-        { name: "House of Sonesh (Sanganer Unit)", cat: "Jaipuri Cotton & Handwork Sarees", loc: "Jaipur, Rajasthan", phone: "Factory Direct" },
-        { name: "Dadar Hindmata & Mangaldas Market", cat: "Maharashtra Sarees, Paithani & Dress Materials", loc: "Mumbai, Maharashtra", phone: "Wholesale Hub" },
-        { name: "Yeola Paithani Weaver Cluster", cat: "Authentic Maharashtra Paithani Sarees", loc: "Nashik, Maharashtra", phone: "Direct Loom" },
-        { name: "Ring Road Textile Market", cat: "Bulk Synthetic, Printed & Bridal Sarees", loc: "Surat, Gujarat", phone: "Pan-India Supply" },
-        { name: "One Town Wholesale Market (Vastralatha)", cat: "Textiles, Sarees & General B2B", loc: "Vijayawada, Andhra Pradesh", phone: "Verified Local" },
-        { name: "Sri Kanaka Durgamma Wholesale", cat: "Grains, Pulses & Millets", loc: "Vijayawada, Andhra Pradesh", phone: "Verified B2B" },
-        { name: "Vijayawada Eco Pack Hub", cat: "Kraft Boxes & Areca Plates", loc: "Vijayawada, Andhra Pradesh", phone: "Verified B2B" },
-        { name: "Begum Bazar & Madina Market", cat: "Spices, Packaging & Bridal Sarees", loc: "Hyderabad, Telangana", phone: "Regional Hub" },
-        { name: "Chandni Chowk & Katra Neel", cat: "Cotton Fabrics, Suits & Bridal Wear", loc: "Delhi, NCR", phone: "National Hub" }
+        {
+          name: "Vasthralatha Wholesale Cloth Market",
+          cat: "Textiles, Sarees & Apparel",
+          loc: "Besant Road / One Town, Vijayawada, Andhra Pradesh",
+          products: "Cotton Sarees, Dress Materials, Silk Sarees, Shirtings, Kids & Ethnic Wear",
+          famous: "Budget-to-Bridal AP Silk & Handloom Sarees",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Vasthralatha+Wholesale+Cloth+Market+Vijayawada"
+        },
+        {
+          name: "Johari Bazaar & Sanganer Hub",
+          cat: "Textiles & Handicrafts",
+          loc: "Jaipur, Rajasthan",
+          products: "Bandhani Sarees, Hand Block Print Fabrics, Jaipuri Kurtis, Kundan Jewelry",
+          famous: "Jaipuri Hand Block Print & Leheriya Sarees",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Johari+Bazaar+Jaipur+Rajasthan"
+        },
+        {
+          name: "Ring Road Textile Market",
+          cat: "Bulk Fabrics & Sarees",
+          loc: "Surat, Gujarat",
+          products: "Synthetic Sarees, Georgette, Chiffon, Dress Materials, Lehenga Fabrics",
+          famous: "Mass-Produced Synthetic & Bridal Textiles",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Ring+Road+Textile+Market+Surat+Gujarat"
+        },
+        {
+          name: "Dadar Hindmata Market",
+          cat: "Textiles & Ethnic Wear",
+          loc: "Dadar East, Mumbai, Maharashtra",
+          products: "Paithani Sarees, Nauvari Sarees, Suiting & Shirting, Bridal Fabrics",
+          famous: "Authentic Maharashtrian Paithani Silks",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Hindmata+Market+Dadar+Mumbai"
+        },
+        {
+          name: "Chandni Chowk Wholesale Market",
+          cat: "Multi-Category (Apparel, Spices, Dry Fruits)",
+          loc: "Old Delhi, Delhi NCR",
+          products: "Bridal Lehengas, Khari Baoli Spices, Dry Fruits, Wedding Accessories, Electronics",
+          famous: "Asia's Largest Spice Market (Khari Baoli) & Bridal Lehengas",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Chandni+Chowk+Wholesale+Market+Delhi"
+        },
+        {
+          name: "Chickpet Wholesale Market",
+          cat: "Silk Sarees & Gold",
+          loc: "Bengaluru, Karnataka",
+          products: "Mysore Silk Sarees, Kanchipuram Silks, Silver & Imitation Jewelry, Dress Materials",
+          famous: "400-Year-Old Silk Saree Wholesale Hub",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Chickpet+Wholesale+Market+Bengaluru"
+        },
+        {
+          name: "General Bazaar & Begum Bazaar",
+          cat: "Multi-Category (Houseware, Cosmetics, Dry Fruits)",
+          loc: "Secunderabad / Hyderabad, Telangana",
+          products: "Stainless Steel Utensils, Cosmetics, Toys, Dry Fruits, Brassware, Return Gifts",
+          famous: "Hyderabad's Biggest B2B Household & Return Gift Hub",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Begum+Bazaar+Hyderabad+Telangana"
+        },
+        {
+          name: "Sowcarpet Wholesale Market",
+          cat: "Electronics, Apparel & Gifts",
+          loc: "Chennai, Tamil Nadu",
+          products: "Ethnic Wear, Jewelry, Packaging Supplies, Electronics, Stationery, Dry Fruits",
+          famous: "Low-Cost Bulk Apparel & Imitation Jewelry",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Sowcarpet+Wholesale+Market+Chennai"
+        },
+        {
+          name: "Burrabazar Wholesale Market",
+          cat: "Multi-Category (Textiles, Hardware, Spices)",
+          loc: "Kolkata, West Bengal",
+          products: "Tant Cotton Sarees, Baluchari Silk, Packaging, Plastics, Spices, Hardware",
+          famous: "Eastern India's Largest Commercial Wholesale Hub",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Burrabazar+Wholesale+Market+Kolkata"
+        },
+        {
+          name: "Guntur Mirchi Yard & Spice Hub",
+          cat: "Agro & Spices",
+          loc: "Guntur, Andhra Pradesh",
+          products: "Red Chillies, Turmeric, Cotton, Tobacco, Spices",
+          famous: "Asia's Largest Red Chilli Market",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Guntur+Mirchi+Yard+Andhra+Pradesh"
+        },
+        {
+          name: "Crawford Market (Mahatma Jyotiba Phule)",
+          cat: "Food, Packaging & Wholesale Goods",
+          loc: "Fort, Mumbai, Maharashtra",
+          products: "Imported Chocolates, Dry Fruits, Packaging Boxes, Cosmetics, Flowers",
+          famous: "Bulk Imported Foods, Spices & Packaging Material",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Crawford+Market+Mumbai"
+        },
+        {
+          name: "Tiruppur Knitwear & Hosiery Hub",
+          cat: "Garments & Knitwear",
+          loc: "Tiruppur, Tamil Nadu",
+          products: "Cotton T-Shirts, Hoodies, Kids Wear, Activewear, Export Surplus Garments",
+          famous: "India's Knitwear & T-Shirt Export Capital",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Tiruppur+Knitwear+Market+Tamil+Nadu"
+        },
+        {
+          name: "Rythu Bazaar & Agricultural Hub",
+          cat: "Agro & Food Products",
+          loc: "Vijayawada, Andhra Pradesh",
+          products: "Millets, Organic Jaggery, Pulses, Cold-Pressed Edible Oils, Fresh Produce",
+          famous: "Direct-from-Farm Millets & Organic Groceries",
+          mapUrl: "https://www.google.com/maps/search/?api=1&query=Rythu+Bazaar+Vijayawada"
+        }
       ],
       feedback: []
     };
@@ -542,7 +636,9 @@
       document.getElementById("sub-margin").textContent = margin + "% margin";
 
       const urgentCount = state.stock.filter(s => s.status === "urgent" || s.status === "warn").length;
+      const totalWastage = state.wastageLog.reduce((sum, item) => sum + item.val, 0);
       document.getElementById("kpi-alerts").textContent = urgentCount;
+      document.getElementById("sub-wastage").textContent = "Loss: ₹" + totalWastage.toLocaleString("en-IN");
     }
 
     function renderFestivals() {
@@ -607,40 +703,82 @@
         : `<div class="muted">No sales recorded yet.</div>`;
 
       document.getElementById("stock-list").innerHTML = state.stock.map(s => {
-        const cls = s.status === "urgent" ? "danger" : (s.status === "warn" ? "warn" : "");
-        const label = s.status === "urgent" ? "Rescue: " + s.days + " days left" : (s.status === "warn" ? s.days + " days left" : "Healthy");
+        const colorClass = s.status === "urgent" ? "danger" : (s.status === "warn" ? "warn" : "");
         return `
           <div class="card row-between">
-            <div><h3>${s.name}</h3><div class="muted">${s.qty}</div></div>
-            <span class="pill ${cls}">${label}</span>
+            <div>
+              <h3>${s.name}</h3>
+              <div class="muted">${s.qty}</div>
+              <div class="muted" style="margin-top:2px;"><strong>Expiry:</strong> ${s.expiry}</div>
+            </div>
+            <span class="pill ${colorClass}">${s.status.toUpperCase()}</span>
           </div>
         `;
       }).join("");
 
+      renderWastageSection();
       renderSuppliers();
+    }
+
+    function renderWastageSection() {
+      const select = document.getElementById("wastage-batch");
+      select.innerHTML = state.stock.map(s => `<option value="${s.name}">${s.name}</option>`).join("");
+
+      const log = document.getElementById("wastage-log-list");
+      log.innerHTML = state.wastageLog.length
+        ? state.wastageLog.map(w => `
+            <div class="sale-row">
+              <div>
+                <strong>${w.item}</strong>
+                <div class="muted">${w.reason} • ${w.date}</div>
+              </div>
+              <strong style="color:var(--danger);">-₹${w.val.toLocaleString("en-IN")}</strong>
+            </div>
+          `).join("")
+        : `<div class="muted">No wastage logged yet.</div>`;
+    }
+
+    function logWastage() {
+      const item = document.getElementById("wastage-batch").value;
+      const val = parseFloat(document.getElementById("wastage-val").value) || 0;
+      const reason = document.getElementById("wastage-reason").value;
+
+      if (val <= 0) {
+        alert("Please enter a valid loss value.");
+        return;
+      }
+
+      state.wastageLog.unshift({ item, val, reason, date: "Just now" });
+      document.getElementById("wastage-val").value = "";
+      saveState();
+      renderAll();
     }
 
     function renderSuppliers() {
       const query = (document.getElementById("b2b-search").value || "").toLowerCase().trim();
-      const filtered = state.suppliers.filter(s =>
-        s.name.toLowerCase().includes(query) ||
-        s.cat.toLowerCase().includes(query) ||
-        s.loc.toLowerCase().includes(query) ||
-        s.phone.toLowerCase().includes(query)
-      );
+      const listEl = document.getElementById("suppliers-list");
+      const countEl = document.getElementById("b2b-count");
+      if (!listEl) return;
 
-      document.getElementById("b2b-count").textContent =
-        `Showing ${filtered.length} of ${state.suppliers.length} wholesale markets`;
+      const matches = state.suppliers.filter(s => {
+        const textToSearch = `${s.name} ${s.cat} ${s.products} ${s.loc} ${s.famous}`.toLowerCase();
+        return !query || textToSearch.includes(query);
+      });
 
-      document.getElementById("suppliers-list").innerHTML = filtered.length
-        ? filtered.map(s => `
-            <div class="card">
-              <h3>${s.name}</h3>
-              <div class="muted">${s.cat} • <strong>${s.loc}</strong></div>
-              <span class="pill">${s.phone}</span>
-            </div>
-          `).join("")
-        : `<div class="card muted">No matching markets found for "${query}". Try searching "Jaipur", "Maharashtra", "Saree", "Surat", or "Vijayawada".</div>`;
+      if (countEl) countEl.textContent = `Showing ${matches.length} of ${state.suppliers.length} Pan-India wholesale markets`;
+      
+      listEl.innerHTML = matches.map(s => `
+        <div class="card">
+          <h3>${s.name}</h3>
+          <p class="muted" style="margin-top:4px;"><strong>Category:</strong> ${s.cat}</p>
+          <p class="muted"><strong>Location:</strong> ${s.loc}</p>
+          <p class="muted" style="margin-top:4px;"><strong>Available Products:</strong> ${s.products}</p>
+          <div style="margin-top:6px;">
+            <span class="pill">Famous for: ${s.famous}</span>
+          </div>
+          <a href="${s.mapUrl}" target="_blank" rel="noopener" class="btn secondary small">📍 Open Live Location on Maps</a>
+        </div>
+      `).join("") || `<div class="card"><p class="muted">No matching markets found.</p></div>`;
     }
 
     function switchTab(id, el) {
@@ -656,35 +794,30 @@
     }
 
     function runCalc() {
-      const price = parseFloat(document.getElementById("c-price").value);
-      const cost = parseFloat(document.getElementById("c-cost").value);
-      const units = parseFloat(document.getElementById("c-units").value);
-      const fixed = parseFloat(document.getElementById("c-fixed").value);
+      const price = parseFloat(document.getElementById("c-price").value) || 0;
+      const cost = parseFloat(document.getElementById("c-cost").value) || 0;
+      const units = parseFloat(document.getElementById("c-units").value) || 0;
+      const fixed = parseFloat(document.getElementById("c-fixed").value) || 0;
       const errEl = document.getElementById("calc-err");
 
-      const p = isNaN(price) ? 0 : price;
-      const c = isNaN(cost) ? 0 : cost;
-      const u = isNaN(units) ? 0 : units;
-      const f = isNaN(fixed) ? 0 : fixed;
-
-      if (p < 0 || c < 0 || u < 0 || f < 0) {
+      if (price < 0 || cost < 0 || units < 0 || fixed < 0) {
         errEl.textContent = "Please enter non-negative numbers.";
         errEl.style.display = "block";
         return;
       }
       errEl.style.display = "none";
 
-      const rev = p * u;
-      const unitMargin = p - c;
-      const net = (unitMargin * u) - f;
-      const be = unitMargin > 0 ? Math.ceil(f / unitMargin) : null;
+      const rev = price * units;
+      const unitMargin = price - cost;
+      const net = (unitMargin * units) - fixed;
+      const be = unitMargin > 0 ? Math.ceil(fixed / unitMargin) : null;
       const marginPct = rev > 0 ? ((net / rev) * 100).toFixed(1) : "0.0";
 
       document.getElementById("r-rev").textContent = "₹" + rev.toLocaleString("en-IN", { maximumFractionDigits: 2 });
       document.getElementById("r-net").textContent = "₹" + net.toLocaleString("en-IN", { maximumFractionDigits: 2 });
       document.getElementById("r-net").style.color = net >= 0 ? "var(--accent)" : "var(--danger)";
       document.getElementById("r-unit-margin").textContent = "₹" + unitMargin.toLocaleString("en-IN", { maximumFractionDigits: 2 });
-      document.getElementById("r-be").textContent = be !== null ? `${be.toLocaleString("en-IN")} units/month` : "Not achievable (Price ≤ Cost)";
+      document.getElementById("r-be").textContent = be !== null ? `${be.toLocaleString("en-IN")} units/month` : "Not achievable";
       document.getElementById("r-margin").textContent = `${marginPct}%`;
     }
 
@@ -716,7 +849,7 @@
       document.getElementById("sale-amt").value = "";
       saveState();
       renderAll();
-      alert(`Recorded ₹${amt.toLocaleString("en-IN")}! Daily, Monthly & Yearly totals updated.`);
+      alert(`Recorded ₹${amt.toLocaleString("en-IN")}! Totals updated.`);
     }
 
     function submitFeedback() {
@@ -738,8 +871,8 @@
         return;
       }
 
-      const matchedIdeas = state.ideas.filter(i => i.title.toLowerCase().includes(query));
-      const matchedSuppliers = state.suppliers.filter(s => s.name.toLowerCase().includes(query) || s.cat.toLowerCase().includes(query) || s.loc.toLowerCase().includes(query));
+      const matchedIdeas = state.ideas.filter(i => i.title.toLowerCase().includes(query) || i.area.toLowerCase().includes(query));
+      const matchedSuppliers = state.suppliers.filter(s => `${s.name} ${s.cat} ${s.loc} ${s.products} ${s.famous}`.toLowerCase().includes(query));
       const matchedStock = state.stock.filter(ss => ss.name.toLowerCase().includes(query));
 
       let html = "";
@@ -747,14 +880,14 @@
         html = `<div class="card muted">No results found for "${query}"</div>`;
       } else {
         html += matchedIdeas.map(i => `<div class="card" style="padding: 8px;"><strong>Idea:</strong> ${i.title} (${i.area})</div>`).join("");
-        html += matchedSuppliers.map(s => `<div class="card" style="padding: 8px;"><strong>Supplier:</strong> ${s.name} — ${s.loc}</div>`).join("");
+        html += matchedSuppliers.map(s => `<div class="card" style="padding: 8px;"><strong>Market:</strong> ${s.name} — ${s.loc}</div>`).join("");
         html += matchedStock.map(ss => `<div class="card" style="padding: 8px;"><strong>Stock:</strong> ${ss.name} (${ss.qty})</div>`).join("");
       }
       container.innerHTML = html;
     }
 
     function resetDemoData() {
-      if (confirm("Reset all demo sales and ideas back to default?")) {
+      if (confirm("Reset all demo sales, wastage, and ideas back to default?")) {
         localStorage.removeItem(STORAGE_KEY);
         state = JSON.parse(JSON.stringify(defaultState));
         renderAll();
