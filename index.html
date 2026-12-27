@@ -709,15 +709,44 @@
     }
 
     function renderSuppliers() {
-      const query = (document.getElementById("b2b-search").value || "").toLowerCase().trim();
-      const filtered = state.suppliers.filter(s =>
-        s.name.toLowerCase().includes(query) ||
-        s.cat.toLowerCase().includes(query) ||
-        (s.specialItem || "").toLowerCase().includes(query) ||
-        (s.famousFor || "").toLowerCase().includes(query) ||
-        s.loc.toLowerCase().includes(query) ||
-        s.phone.toLowerCase().includes(query)
-      );
+  const query = (document.getElementById("b2b-search").value || "").toLowerCase().trim();
+  const filtered = state.suppliers.filter(s =>
+    s.name.toLowerCase().includes(query) ||
+    s.cat.toLowerCase().includes(query) ||
+    (s.specialItem || "").toLowerCase().includes(query) ||
+    (s.famousFor || "").toLowerCase().includes(query) ||
+    (s.loc || "").toLowerCase().includes(query) ||
+    (s.phone || "").toLowerCase().includes(query)
+  );
+
+  document.getElementById("b2b-count").textContent =
+    `Showing ${filtered.length} of ${state.suppliers.length} wholesale markets`;
+
+  const container = document.getElementById("suppliers-list");
+  if (!container) return;
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="card muted">No matching markets found for "${query}".</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(s => {
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((s.name || "") + " " + (s.loc || ""))}`;
+    return `
+      <div class="card">
+        <h3>${s.name || "Wholesale Market"}</h3>
+        <div class="muted">${s.cat || "General Trade"} • <strong>${s.loc || "India"}</strong></div>
+        ${s.specialItem ? `<div class="muted" style="margin-top:4px;"><strong>Special Item:</strong> ${s.specialItem}</div>` : ""}
+        ${s.famousFor ? `<div class="muted"><strong>Famous For:</strong> ${s.famousFor}</div>` : ""}
+        <div class="row-between" style="margin-top:6px;">
+          <span class="pill">${s.phone || "B2B"}</span>
+          <a class="pill" style="text-decoration:none;" href="${mapUrl}" target="_blank" rel="noopener">Map Location</a>
+        </div>
+      </div>
+    `;
+  }).join("");
+    }
+    
 
       document.getElementById("b2b-count").textContent =
         `Showing ${filtered.length} of ${state.suppliers.length} wholesale markets`;
